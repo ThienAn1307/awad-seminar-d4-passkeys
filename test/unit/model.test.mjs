@@ -46,3 +46,25 @@ test('a passkey result without an offered passkey is rejected as inconsistent', 
     /inconsistent/,
   );
 });
+
+// username-first (docs/method.md section 13): username and "next" come before anything else.
+const first = { flow: 'username-first', ...typed };
+
+test('username-first, valid passkey: username, next, UV', () => {
+  const s = scoreSession({ autofill: 'credential', passkeyResult: 'ok', passwordResult: null, ...first });
+  assert.deepEqual(s, { actions: 3, keystrokes: 7, firstTry: true, success: true, failedAttempts: 0 });
+});
+
+test('username-first, no passkey on the server: username, next, password, submit', () => {
+  const s = scoreSession({ autofill: 'none', passkeyResult: null, passwordResult: 'ok', ...first });
+  assert.deepEqual(s, { actions: 4, keystrokes: 23, firstTry: true, success: true, failedAttempts: 0 });
+});
+
+test('username-first, passkey-only account whose passkey is gone: two actions, then a lockout', () => {
+  const s = scoreSession({ autofill: 'none', passkeyResult: null, passwordResult: 'no_password', ...first });
+  assert.deepEqual(s, { actions: 2, keystrokes: 7, firstTry: false, success: false, failedAttempts: 0 });
+});
+
+test('an unknown flow is refused instead of being scored as autofill', () => {
+  assert.throws(() => scoreSession({ autofill: 'none', passkeyResult: null, passwordResult: 'ok', ...typed, flow: 'typo' }), /unknown flow/);
+});

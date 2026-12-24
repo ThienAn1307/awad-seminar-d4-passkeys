@@ -44,3 +44,20 @@ test('AC9 — arms differ only in config', async () => {
   const a = await startApp({ signal: false }); const b = await startApp({ signal: true });
   try { const html = await Promise.all([a, b].map(async (x) => (await fetch(`${x.url}/signin`)).text())); assert.notEqual(html[0], html[1]); assert.equal(html[0].replace(/^.*window\.labConfig.*$/m, ''), html[1].replace(/^.*window\.labConfig.*$/m, '')); } finally { await a.close(); await b.close(); }
 });
+
+// AC16 to AC18: the username-first flow (method.md section 13). A registered passkey needs a
+// browser, so AC16's "exactly this user's IDs" is checked in test/e2e with a real registration.
+const optionsFor = (call, data) => call('/api/signin/options', data);
+test('AC17 — username-first answers passkey: false without a passkey to offer', () => usingApp(async (call) => {
+  await create(call);
+  for (const data of [{ username: 'u1' }, { username: 'nobody' }, {}]) {
+    const r = await optionsFor(call, data);
+    assert.equal(r.response.status, 200); assert.deepEqual(r.body, { passkey: false });
+  }
+}, { signinFlow: 'username-first' }));
+test('AC18 — the default flow never lists credentials', () => usingApp(async (call) => {
+  await create(call);
+  for (const data of [{}, { username: 'u1' }]) assert.deepEqual((await optionsFor(call, data)).body.allowCredentials, []);
+}));
+test('an unknown signinFlow is refused at start-up', () => assert.rejects(startApp({ signinFlow: 'typo' }), /Invalid signinFlow/));
+test('a misspelled option is refused at start-up instead of running another arm', () => assert.rejects(startApp({ acceptedlist: 'correct' }), /Unknown option: acceptedlist/));

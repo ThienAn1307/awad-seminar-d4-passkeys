@@ -8,8 +8,10 @@ const publicDir = fileURLToPath(new URL('./public/', import.meta.url));
 const browserDir = fileURLToPath(new URL('../node_modules/@simplewebauthn/browser/dist/bundle/', import.meta.url));
 const random = (bytes = 16) => randomBytes(bytes).toString('base64url');
 
-export async function startApp({ signal = false, acceptedList = 'off', port = 0 } = {}) {
+export async function startApp({ signal = false, acceptedList = 'off', signinFlow = 'autofill', port = 0, ...unknown } = {}) {
+  if (Object.keys(unknown).length > 0) throw new Error(`Unknown option: ${Object.keys(unknown).join(', ')}`);
   if (!['off', 'correct', 'incomplete'].includes(acceptedList)) throw new Error('Invalid acceptedList');
+  if (!['autofill', 'username-first'].includes(signinFlow)) throw new Error('Invalid signinFlow');
   const app = express();
   const users = new Map();
   const sessions = new Map();
@@ -31,8 +33,8 @@ export async function startApp({ signal = false, acceptedList = 'off', port = 0 
   }
   const requireUser = (req, res, next) => { req.user = userFor(req); if (!req.user) return res.status(401).json({ error: 'not_signed_in' }); next(); };
   app.get('/signin', (_req, res) => res.type('html').send(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Đăng nhập</title></head><body data-state="waiting">
-<script>window.labConfig = ${JSON.stringify({ signal, acceptedList })}</script>
-<form id="form"><label>Tên đăng nhập <input id="username" autocomplete="username webauthn"></label><label>Mật khẩu <input id="password" type="password" autocomplete="current-password"></label><button id="submit">Đăng nhập</button></form><p id="message"></p><script src="/webauthn/index.umd.min.js"></script><script type="module" src="/public/signin.js"></script></body></html>`));
+<script>window.labConfig = ${JSON.stringify({ signal, acceptedList, signinFlow })}</script>
+<form id="form"><label>Tên đăng nhập <input id="username" autocomplete="username webauthn"></label><button id="next" type="button" hidden>Tiếp tục</button><label>Mật khẩu <input id="password" type="password" autocomplete="current-password"></label><button id="submit">Đăng nhập</button></form><p id="message"></p><script src="/webauthn/index.umd.min.js"></script><script type="module" src="/public/signin.js"></script></body></html>`));
   app.get('/account', (req, res) => res.type('html').send(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Tài khoản</title></head><body data-state="${userFor(req) ? 'ready' : 'error'}"><p id="message"></p><script src="/webauthn/index.umd.min.js"></script><script type="module" src="/public/account.js"></script></body></html>`));
   app.post('/lab/users', (req, res) => {
     const { username, password } = req.body ?? {};
@@ -47,7 +49,15 @@ export async function startApp({ signal = false, acceptedList = 'off', port = 0 
   app.post('/api/signin/password', (req, res) => { const user = users.get(req.body?.username); const password = req.body?.password; if (!user?.passwordHash || typeof password !== 'string' || !timingSafeEqual(user.passwordHash, scryptSync(password, user.salt, 32))) return res.status(401).json({ error: 'bad_credentials' }); signedIn(res, user.username); res.json(replyUser(user)); });
   app.post('/api/signout', (req, res) => { const token = (req.headers.cookie ?? '').split('; ').find((s) => s.startsWith('sid='))?.slice(4); sessions.delete(token); res.setHeader('Set-Cookie', 'sid=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0'); res.sendStatus(204); });
   app.get('/api/me', requireUser, (req, res) => res.json({ username: req.user.username }));
-  app.post('/api/signin/options', async (_req, res) => { const options = await generateAuthenticationOptions({ rpID, allowCredentials: [], userVerification: 'required', timeout: 5000 }); remember(options.challenge, 'signin'); res.json(options); });
+  app.post('/api/signin/options', async (req, res) => {
+    let allowCredentials = [];
+    if (signinFlow === 'username-first') {
+      allowCredentials = (users.get(req.body?.username)?.credentials ?? []).map(({ id, transports }) => ({ id, transports }));
+      if (allowCredentials.length === 0) return res.json({ passkey: false });
+    }
+    const options = await generateAuthenticationOptions({ rpID, allowCredentials, userVerification: 'required', timeout: 5000 });
+    remember(options.challenge, 'signin'); res.json(options);
+  });
   app.post('/api/signin/passkey', async (req, res) => {
     const response = req.body?.response; const credentialId = response?.id;
     const user = [...users.values()].find((u) => u.credentials.some((c) => c.id === credentialId));

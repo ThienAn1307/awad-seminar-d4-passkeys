@@ -144,6 +144,7 @@ Dự đoán:
 - **Lỗi:**
   - Mọi lời gọi WebAuthn có timeout 5 s.
   - Run lỗi vẫn giữ log, đánh dấu `status: "error"` và không được tính vào median.
+  - Một phiên có lỗi kỹ thuật làm cả lần chạy đó thành lỗi (thêm ngày 24/12, `harness/validity.mjs`): signal bị throw; signal đã gọi khác với cấu hình của arm; trang kết thúc ở `error`; mật khẩu đúng mà bị từ chối; passkey có trên máy mà không được đề xuất; server ở `username-first` trả sai việc user có passkey hay không. Cách tính metric không đổi, và mọi dòng raw đã commit trước đó đều qua được kiểm tra này.
   - Còn dưới 5 run hợp lệ mỗi arm thì lệnh thoát với mã khác 0.
 
 ## 10. Giữ cố định
@@ -176,3 +177,47 @@ Giống nhau ở cả hai arm và mọi run, và được ghi vào `env.json`:
   4. đăng ký lại và làm như trên với `SIGNAL=1`.
 - **Ghi lại:** quay màn hình, đếm thao tác, chụp `chrome://password-manager` trước và sau. Lưu vào `results/manual/`.
 - **Chưa biết:** GPM có lưu passkey cho `http://localhost` không. Nếu không, ghi lại đúng điều đó.
+
+## 13. Phép đo phụ: so 4 cách xử lý passkey cũ (thêm ngày 24/12/2026)
+
+Thêm sau lần đo chính thức 28/11. Câu hỏi, hai arm, headline và probe ở các mục trên giữ nguyên. Lý do thêm: một phép so có hoặc không có `signalUnknownCredential` chưa trả lời được "vì sao chọn cách này mà không chọn cách khác".
+
+Trước khi viết mục này, nhóm đã chạy thử ba arm đầu (1 lần, 3 user mỗi nhóm, 3 phiên). Vì vậy dự đoán cho ba arm đó ở nhóm `stale`, `stale-nopw` và `valid` không phải dự đoán mù. Dự đoán cho `username-first` thì chưa có số nào.
+
+**Arm.** Cùng một app, khác nhau ở cấu hình lúc khởi động:
+
+| Arm | Cấu hình | Trang làm gì |
+|---|---|---|
+| `nothing` | `signal: false` | Như baseline |
+| `unknown` | `signal: true` | Như change: gọi `signalUnknownCredential` khi server trả `unknown_credential` |
+| `accepted` | `signal: false`, `acceptedList: 'correct'` | Gọi `signalAllAcceptedCredentials` với danh sách đúng sau mỗi lần đăng nhập thành công |
+| `username-first` | `signinFlow: 'username-first'` | Hỏi username trước. Server trả `allowCredentials` của user đó; không có passkey nào thì trang hỏi mật khẩu. Không gọi signal nào |
+
+`username-first` khác ba arm kia ở cả luồng đăng nhập, không phải ở một dòng code. Vì vậy đây là phép so giữa các giải pháp, không phải phép so baseline với change.
+
+**User.** 5 user mỗi nhóm, 3 phiên mỗi user: `stale`, `valid`, `nopasskey` như mục 4, và `stale-nopw`: tài khoản chỉ có passkey mà server đã xoá passkey đó.
+
+**Mô hình thao tác của `username-first`:** điền username (+1), bấm "Tiếp tục" (+1). Server có passkey của user: một cử chỉ UV (+1), tổng 3. Không có: điền mật khẩu (+1), submit (+1), tổng 4.
+- **A6.** Mỗi user chỉ có một passkey khớp `allowCredentials`, nên không có bước chọn passkey. Nếu trình duyệt đòi thêm một click xác nhận thì con số là 4 chứ không phải 3.
+
+**Metric**, tính riêng cho phiên 1 và cho phiên 2 tới 3:
+- % thành công ở lần thử đầu và số thao tác/lần đăng nhập, như mục 6;
+- % phiên bị mời passkey cũ: số phiên mà user đưa ra một passkey server không còn nhận;
+- % lockout: như mục 8.
+
+**Run:** mỗi arm 5 run, thứ tự arm xoay vòng qua từng run. Mỗi lần chạy dùng app mới và trình duyệt mới.
+
+**Dự đoán (ghi trước khi viết code),** mỗi ô là % thành công ở lần thử đầu / thao tác:
+
+| Nhóm, phiên | `nothing` | `unknown` | `accepted` | `username-first` |
+|---|---|---|---|---|
+| `stale`, phiên 1 | 0 / 5 | 0 / 5 | 0 / 5 | 100 / 4 |
+| `stale`, phiên 2–3 | 0 / 5 | 100 / 3 | 100 / 3 | 100 / 4 |
+| `valid`, mọi phiên | 100 / 2 | 100 / 2 | 100 / 2 | 100 / 3 |
+| `nopasskey`, mọi phiên | 100 / 3 | 100 / 3 | 100 / 3 | 100 / 4 |
+| `stale-nopw`, phiên 2–3: % bị mời passkey cũ | 100 | 0 | 100 | 0 |
+| `stale-nopw`: % lockout | 100 | 100 | 100 | 100 |
+
+Lý do `accepted` không giúp được `stale-nopw`: signal này chỉ được gọi sau khi đăng nhập thành công, mà nhóm này không đăng nhập được.
+
+**Không đo:** nhắc user tự xoá passkey (phụ thuộc hành vi người thật); credential giả để chống dò tài khoản ở `username-first`; Safari và iOS.
