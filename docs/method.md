@@ -144,6 +144,7 @@ Dự đoán:
 - **Lỗi:**
   - Mọi lời gọi WebAuthn có timeout 5 s.
   - Run lỗi vẫn giữ log, đánh dấu `status: "error"` và không được tính vào median.
+  - Một phiên có lỗi kỹ thuật làm cả lần chạy đó thành lỗi (thêm ngày 24/12, `harness/validity.mjs`): signal bị throw; signal đã gọi khác với cấu hình của arm; trang kết thúc ở `error`; mật khẩu đúng mà bị từ chối; passkey có trên máy mà không được đề xuất; server ở `username-first` trả sai việc user có passkey hay không. Cách tính metric không đổi, và mọi dòng raw đã commit trước đó đều qua được kiểm tra này.
   - Còn dưới 5 run hợp lệ mỗi arm thì lệnh thoát với mã khác 0.
 
 ## 10. Giữ cố định

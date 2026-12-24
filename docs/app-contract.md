@@ -47,6 +47,7 @@ Luật: mọi lời gọi signal phải được `await` xong trước khi đổ
   - Mỗi lần gọi là một store mới, rỗng.
   - `acceptedList` nhận `'off'`, `'correct'` hoặc `'incomplete'`.
   - `signinFlow` nhận `'autofill'` hoặc `'username-first'`.
+  - Tên option lạ thì `startApp` báo lỗi, để một arm gõ sai không lặng lẽ chạy như baseline.
 - **CLI cho lần chạy tay:** `npm start` chạy `app/start.mjs` và đọc biến môi trường:
   - `SIGNAL=0|1`, mặc định 0;
   - `ACCEPTED_LIST`, mặc định `off`;
