@@ -12,7 +12,7 @@ Một app đăng nhập nhỏ (mật khẩu và passkey autofill) mà harness đ
 - Cơ sở dữ liệu, mã hoá phiên, HTTPS, CSRF. Dữ liệu nằm trong bộ nhớ; app chỉ chạy trên `127.0.0.1`.
 - Khôi phục tài khoản, đổi mật khẩu, email.
 - Conditional create (tự tạo passkey sau khi đăng nhập bằng mật khẩu): không có trong app (method.md A5).
-- Nút passkey kiểu modal ở trang đăng nhập. Chỉ có autofill.
+- Nút passkey kiểu modal ở luồng `autofill` (mặc định). Luồng `username-first`, thêm ngày 24/12 cho method.md mục 13, có gọi modal `get()`.
 - Nhiều user đăng nhập cùng lúc. Harness chạy user tuần tự.
 
 ## Luồng (một phiên đăng nhập)
@@ -26,20 +26,31 @@ Một app đăng nhập nhỏ (mật khẩu và passkey autofill) mà harness đ
 5. Nếu `acceptedList` khác `off`, sau mỗi lần đăng nhập thành công trang `await PublicKeyCredential.signalAllAcceptedCredentials(...)` với danh sách server trả về, **trước** khi đặt `signed-in`.
 6. Harness gọi `POST /api/signout`, rồi mở lại `/signin` **trong cùng tab** cho phiên sau. Virtual authenticator gắn với tab, nên không được mở tab mới.
 
+### Luồng `username-first` (chỉ dùng cho arm cùng tên, method.md mục 13)
+
+1. Trang mở ở `data-state="username"`: chỉ hiện `#username` và `#next`. Trang **không** gọi conditional get.
+2. Bấm `#next` (hoặc Enter) → `POST /api/signin/options` với `{ username }`.
+   - Server trả `{ passkey: false }` → `data-state="password"`, `lab.autofill = 'none'`.
+   - Server trả options có `allowCredentials` → modal `get()`, rồi `POST /api/signin/passkey` như bước 2 của luồng trên.
+3. Modal `get()` bị từ chối (`NotAllowedError`: user huỷ, hoặc máy này không có passkey nào trong danh sách) → `data-state="password"`, `lab.errorName` ghi tên lỗi. Harness coi trường hợp này là lỗi, vì không nhóm user nào được phép rơi vào đó.
+4. Đăng nhập bằng mật khẩu như bước 4 của luồng trên.
+
 Luật: mọi lời gọi signal phải được `await` xong trước khi đổi `data-state`, để harness đọc authenticator ngay sau đó là thấy kết quả.
 
 ## Contract
 
 ### Khởi động
 
-- **Module:** `app/server.mjs` export `startApp({ signal = false, acceptedList = 'off', port = 0 })`, trả về `Promise<{ url, close }>`.
+- **Module:** `app/server.mjs` export `startApp({ signal = false, acceptedList = 'off', signinFlow = 'autofill', port = 0 })`, trả về `Promise<{ url, close }>`.
   - Server bind `127.0.0.1`.
   - `url` có dạng `http://localhost:<port>`.
   - Mỗi lần gọi là một store mới, rỗng.
   - `acceptedList` nhận `'off'`, `'correct'` hoặc `'incomplete'`.
+  - `signinFlow` nhận `'autofill'` hoặc `'username-first'`.
 - **CLI cho lần chạy tay:** `npm start` chạy `app/start.mjs` và đọc biến môi trường:
   - `SIGNAL=0|1`, mặc định 0;
   - `ACCEPTED_LIST`, mặc định `off`;
+  - `SIGNIN_FLOW`, mặc định `autofill`;
   - `PORT`, mặc định 3000.
 - **Phiên bản cố định:** rpId `localhost`, origin `http://localhost:<port>`. Dùng `@simplewebauthn/server` 14.1.0 và `@simplewebauthn/browser` 14.0.0. Bản browser được serve từ `node_modules`, không dùng bundler, không thêm dependency.
 
@@ -49,9 +60,10 @@ Luật: mọi lời gọi signal phải được `await` xong trước khi đổ
   - `<input id="username" autocomplete="username webauthn">`;
   - `<input id="password" type="password" autocomplete="current-password">`;
   - `<button id="submit">`;
+  - `<button id="next" type="button" hidden>`: chỉ hiện ở luồng `username-first`;
   - `<p id="message">`.
-- **Cấu hình:** `<script>window.labConfig = { signal: <bool>, acceptedList: '<...>' }</script>`. Hai arm chỉ được khác nhau ở dòng này.
-- **`document.body.dataset.state`** nhận một trong các giá trị `waiting`, `password`, `signed-in`, `error`. Mọi lỗi không lường trước đều đặt `error` và ghi tên lỗi vào `#message`.
+- **Cấu hình:** `<script>window.labConfig = { signal: <bool>, acceptedList: '<...>', signinFlow: '<...>' }</script>`. Hai arm chỉ được khác nhau ở dòng này.
+- **`document.body.dataset.state`** nhận một trong các giá trị `waiting`, `username` (chỉ `username-first`), `password`, `signed-in`, `error`. Mọi lỗi không lường trước đều đặt `error` và ghi tên lỗi vào `#message`.
 - **`window.lab`:** khi phiên rời trạng thái `waiting`, object này có các trường sau.
 
 ```js
@@ -76,6 +88,7 @@ Luật: mọi lời gọi signal phải được `await` xong trước khi đổ
 | Method và path | Request | Thành công | Lỗi |
 |---|---|---|---|
 | `POST /api/signin/options` | `{}` | 200 options JSON: `allowCredentials: []`, `userVerification: 'required'`, `timeout: 5000` | không có |
+| `POST /api/signin/options` ở `username-first` | `{ username }` | 200 như trên nhưng `allowCredentials` = các passkey của user; 200 `{ passkey: false }` nếu user không có passkey hoặc không tồn tại | không có |
 | `POST /api/signin/passkey` | `{ response: AuthenticationResponseJSON }` | 200 `{ username, userId, acceptedCredentialIds? }`, kèm cookie phiên | 400 `unknown_credential` (kèm `credentialId`); 400 `bad_challenge`; 400 `verification_failed` |
 | `POST /api/signin/password` | `{ username, password }` | 200 như trên | 401 `bad_credentials` (sai mật khẩu, không có user, hoặc tài khoản chỉ có passkey) |
 | `POST /api/signout` | không có | 204, xoá phiên | không có |
@@ -145,6 +158,14 @@ E2E (`test/e2e/`, Ân) chạy Playwright với virtual authenticator theo method
 - **AC13.** `signal` true, nhưng `addInitScript` xoá `PublicKeyCredential.signalUnknownCredential` → `signalError` khác null, trang vẫn sang `password`, đăng nhập bằng mật khẩu thành công.
 - **AC14.** Probe, user có hai passkey, `acceptedList` = `incomplete` → sau phiên 1 authenticator còn 0 credential. Với `correct` → vẫn còn 1.
 - **AC15.** Sau khi đăng ký, `GET /lab/users/:username` trả `credentialIds` khớp với ID trên authenticator (CDP trả base64, đổi sang base64url rồi so).
+
+Thêm ngày 24/12 cho method.md mục 13:
+- **AC16.** `username-first`, user có một passkey → `allowCredentials` có đúng ID đó.
+- **AC17.** `username-first`, user không có passkey, user không tồn tại, hoặc thiếu username → `{ passkey: false }`.
+- **AC18.** Luồng mặc định vẫn trả `allowCredentials: []`, kể cả khi request có `username`.
+- **AC19.** E2E `username-first`, user `valid` → `signed-in`, 3 thao tác.
+- **AC20.** E2E `username-first`, user `stale` → không bị mời passkey cũ, đăng nhập bằng mật khẩu ngay lần thử đầu, 4 thao tác.
+- **AC21.** E2E, user `stale` chỉ có passkey, 2 phiên: `accepted` vẫn bị mời passkey cũ ở phiên 2; `unknown` thì không. Cả hai đều không đăng nhập được.
 
 ## Ràng buộc
 
