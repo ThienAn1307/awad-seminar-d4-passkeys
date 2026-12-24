@@ -20,7 +20,7 @@ async function waitForStateOtherThan(page, states) {
   );
 }
 
-export async function runSession({ page, auth, baseUrl, user }) {
+export async function runSession({ page, auth, baseUrl, user, flow = 'autofill' }) {
   const credentialsBefore = await auth.credentialIds();
   const t0 = Date.now();
   await page.goto(`${baseUrl}/signin`);
@@ -28,17 +28,24 @@ export async function runSession({ page, auth, baseUrl, user }) {
   let autofill;
   try {
     await waitForStateOtherThan(page, ['waiting']);
+    if (flow === 'username-first') {
+      await page.fill('#username', user.username);
+      await page.click('#next', { timeout: WEBAUTHN_TIMEOUT_MS });
+      await waitForStateOtherThan(page, ['username']);
+    }
   } catch {
     autofill = 'timeout';
   }
 
   let passwordResult = null;
   const lab = autofill ? {} : await page.evaluate(() => ({ ...window.lab }));
+  // The server listed a passkey and the prompt still failed: no cohort may end up here.
+  if (flow === 'username-first' && lab.errorName) throw new Error(`passkey prompt failed: ${lab.errorName}`);
   if (!autofill && (await state(page)) === 'password') {
     if (user.password === null) {
       passwordResult = 'no_password'; // passkey-only account: nothing left to try
     } else {
-      await page.fill('#username', user.username);
+      if (flow === 'autofill') await page.fill('#username', user.username);
       await page.fill('#password', user.password);
       await page.click('#submit');
       await waitForStateOtherThan(page, ['password']);
@@ -50,6 +57,7 @@ export async function runSession({ page, auth, baseUrl, user }) {
   const ms = Date.now() - t0;
 
   const scored = scoreSession({
+    flow,
     autofill: autofill ?? lab.autofill,
     passkeyResult: lab.passkeyResult ?? null,
     passwordResult,

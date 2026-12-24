@@ -1,4 +1,4 @@
-// AC10 to AC15 of docs/app-contract.md: the app and the harness together, in Chrome for
+// AC10 to AC16 and AC19 to AC21 of docs/app-contract.md: the app and the harness together, in Chrome for
 // Testing with a CDP virtual authenticator. Needs app/server.mjs (Hải) to exist.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -81,3 +81,67 @@ test('AC15 the server and the authenticator agree on the credential id after enr
   assert.deepEqual(server.credentialIds, await u.auth.credentialIds());
   await u.context.close();
 }));
+
+const FIRST = { signinFlow: 'username-first' };
+const PW = 'pw-0123456789abc';
+
+test('AC16 username-first: the server lists exactly the passkeys of that user', () => withApp(FIRST, async (baseUrl) => {
+  const a = await enrollUser({ browser, baseUrl, username: 'valid01', password: PW, passkey: 'valid' });
+  const b = await enrollUser({ browser, baseUrl, username: 'valid02', password: PW, passkey: 'valid' });
+  const res = await a.page.request.post(`${baseUrl}/api/signin/options`, { data: { username: 'valid01' } });
+  assert.deepEqual((await res.json()).allowCredentials.map((c) => c.id), [a.user.credentialId]);
+  await a.context.close();
+  await b.context.close();
+}));
+
+test('AC19 username-first with a valid passkey: 3 actions, first try', () => withApp(FIRST, async (baseUrl) => {
+  const u = await enrollUser({ browser, baseUrl, username: 'valid01', password: PW, passkey: 'valid' });
+  const s = await runSession({ ...u, baseUrl, flow: 'username-first' });
+  assert.equal(s.passkeyResult, 'ok');
+  assert.equal(s.finalState, 'signed-in');
+  assert.equal(s.firstTry, true);
+  assert.equal(s.actions, 3);
+  await u.context.close();
+}));
+
+test('AC20 username-first with a stale passkey: never offered, password works on the first try', () => withApp(FIRST, async (baseUrl) => {
+  const u = await enrollUser({ browser, baseUrl, username: 'stale01', password: PW, passkey: 'stale' });
+  const s = await runSession({ ...u, baseUrl, flow: 'username-first' });
+  assert.equal(s.passkeyResult, null);
+  assert.equal(s.firstTry, true);
+  assert.equal(s.actions, 4);
+  assert.equal(s.credentialsAfter.length, 1); // still on the device: hidden by the flow, not cleaned up
+  await u.context.close();
+}));
+
+test('username-first: a passkey this device does not have is a harness error, not a data point', () => withApp(FIRST, async (baseUrl) => {
+  const u = await enrollUser({ browser, baseUrl, username: 'valid01', password: PW, passkey: 'valid' });
+  await u.auth.cdp.send('WebAuthn.clearCredentials', { authenticatorId: u.auth.authenticatorId });
+  await assert.rejects(runSession({ ...u, baseUrl, flow: 'username-first' }), /passkey prompt failed: NotAllowedError/);
+  assert.equal(await u.page.evaluate(() => document.body.dataset.state), 'password'); // the user can still go on
+  await u.context.close();
+}));
+
+test('username-first: an empty username stays on the first step', () => withApp(FIRST, async (baseUrl) => {
+  const { context } = await enrollUser({ browser, baseUrl, username: 'nopass01', password: PW, passkey: 'none' });
+  const page = await context.newPage();
+  await page.goto(`${baseUrl}/signin`);
+  await page.waitForFunction(() => document.body.dataset.state === 'username');
+  await page.click('#next');
+  assert.notEqual(await page.textContent('#message'), '');
+  assert.equal(await page.evaluate(() => document.body.dataset.state), 'username');
+  assert.equal(await page.isVisible('#password'), false);
+  await context.close();
+}));
+
+for (const [arm, options, offeredAgain] of [['accepted', { acceptedList: 'correct' }, true], ['unknown', { signal: true }, false]]) {
+  test(`AC21 passkey-only account with a stale passkey, ${arm}: offered again in session 2 is ${offeredAgain}`, () => withApp(options, async (baseUrl) => {
+    const u = await enrollUser({ browser, baseUrl, username: 'nopw01', password: null, passkey: 'stale' });
+    const s1 = await runSession({ ...u, baseUrl });
+    const s2 = await runSession({ ...u, baseUrl });
+    assert.equal(s1.passkeyResult, 'unknown_credential');
+    assert.equal(s2.autofill, offeredAgain ? 'credential' : 'none');
+    assert.equal(s1.success || s2.success, false);
+    await u.context.close();
+  }));
+}
