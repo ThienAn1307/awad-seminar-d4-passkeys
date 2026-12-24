@@ -8,7 +8,7 @@ CSC13114 SEMINAR, topic D4 (Passkeys: conditional create, the Signal API; the Di
 
 ## Chạy lại phép đo từ một bản clone sạch
 
-Cần Node 24 (xem `.nvmrc`) và mạng cho lần cài đầu tiên. Lệnh đo chạy khoảng 20 phút trên một laptop i5-8300H.
+Cần Node 24 (xem `.nvmrc`) và mạng cho lần cài đầu tiên. Lệnh đo chạy khoảng 17 phút trên một laptop i5-8300H.
 
 ```sh
 git clone https://github.com/ThienAn1307/awad-seminar-d4-passkeys.git
@@ -22,7 +22,7 @@ Trên Linux, thay `npx playwright install chromium` bằng `npx playwright insta
 
 Lệnh `npx playwright install chromium` tải đúng bản Chrome for Testing đi kèm Playwright 1.65.1 (pin cứng trong `package.json`). Không cần tài khoản, key hay passkey thật: harness dùng virtual authenticator của Chrome DevTools Protocol, app chạy ở `127.0.0.1`, và mọi request ra ngoài `localhost` đều bị chặn và ghi log.
 
-`npm run measure` chạy cả hai arm, mỗi arm 5 lần theo thứ tự ABBA, rồi chạy probe, rồi so 4 cách xử lý passkey cũ (method.md mục 13; các dòng `remedy`). Cuối cùng nó in ra các số sau (lấy từ lần chạy ngày 28/11):
+`npm run measure` chạy cả hai arm, mỗi arm 5 lần theo thứ tự ABBA, rồi chạy probe, rồi so 4 cách xử lý passkey cũ (method.md mục 13; các dòng `remedy`). Cuối cùng nó in ra các số sau (lấy từ lần chạy chính thức ngày 24/12):
 
 ```
 baseline: stale cohort, sessions 2-5: first try 0 (0 to 0, 5/5 identical) %, 5 (5 to 5, 5/5 identical) actions/sign-in; valid runs 5, errors 0
@@ -31,6 +31,10 @@ probe correct, with password: passkey deleted 0 (0 to 0, 5/5 identical) %, locko
 probe correct, passkey only: passkey deleted 0 (0 to 0, 5/5 identical) %, lockout 0 (0 to 0, 5/5 identical) %
 probe incomplete, with password: passkey deleted 100 (100 to 100, 5/5 identical) %, lockout 0 (0 to 0, 5/5 identical) %
 probe incomplete, passkey only: passkey deleted 100 (100 to 100, 5/5 identical) %, lockout 100 (100 to 100, 5/5 identical) %
+remedy nothing: stale, session 1: first try 0 (0 to 0, 5/5 identical) %; later: first try 0 (0 to 0, 5/5 identical) %, 5 (5 to 5, 5/5 identical) actions; valid: 2 (2 to 2, 5/5 identical) actions; passkey-only: stale passkey offered later 100 (100 to 100, 5/5 identical) %, lockout 100 (100 to 100, 5/5 identical) %
+remedy unknown: stale, session 1: first try 0 (0 to 0, 5/5 identical) %; later: first try 100 (100 to 100, 5/5 identical) %, 3 (3 to 3, 5/5 identical) actions; valid: 2 (2 to 2, 5/5 identical) actions; passkey-only: stale passkey offered later 0 (0 to 0, 5/5 identical) %, lockout 100 (100 to 100, 5/5 identical) %
+remedy accepted: stale, session 1: first try 0 (0 to 0, 5/5 identical) %; later: first try 100 (100 to 100, 5/5 identical) %, 3 (3 to 3, 5/5 identical) actions; valid: 2 (2 to 2, 5/5 identical) actions; passkey-only: stale passkey offered later 100 (100 to 100, 5/5 identical) %, lockout 100 (100 to 100, 5/5 identical) %
+remedy username-first: stale, session 1: first try 100 (100 to 100, 5/5 identical) %; later: first try 100 (100 to 100, 5/5 identical) %, 4 (4 to 4, 5/5 identical) actions; valid: 3 (3 to 3, 5/5 identical) actions; passkey-only: stale passkey offered later 0 (0 to 0, 5/5 identical) %, lockout 100 (100 to 100, 5/5 identical) %
 results: results/<timestamp>
 ```
 
@@ -47,7 +51,7 @@ Mỗi lần chạy ghi vào một thư mục mới `results/<timestamp>/`:
 | `raw/<nn>-<study>-<arm>.jsonl` | Dữ liệu thô, mỗi dòng là một phiên đăng nhập của một user |
 | `summary.json` | Mọi số trong REPORT và slides, tính lại từ các file `raw/` |
 
-Các lần chạy nhóm đã báo cáo đều nằm trong `results/` của repo. Lần chạy chính thức, nguồn của mọi số trong REPORT, là `results/2026-11-28T13-05-25-330Z/` (commit `f1ab226`).
+Các lần chạy nhóm đã báo cáo đều nằm trong `results/` của repo. Lần chạy chính thức, nguồn của mọi số trong REPORT, là `results/2026-12-24T07-11-26-680Z/` (commit `b02fa47`). Lần chạy chính thức trước đó là `results/2026-11-28T13-05-25-330Z/` (commit `f1ab226`), chưa có phần `remedy`.
 
 ## Bằng chứng conditional create không tự động hoá được
 
