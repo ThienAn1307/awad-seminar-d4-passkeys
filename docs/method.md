@@ -144,12 +144,12 @@ Dự đoán:
 - **Lỗi:**
   - Mọi lời gọi WebAuthn có timeout 5 s.
   - Run lỗi vẫn giữ log, đánh dấu `status: "error"` và không được tính vào median.
-  - Một phiên có lỗi kỹ thuật làm cả lần chạy đó thành lỗi (thêm ngày 24/12, `harness/validity.mjs`): signal bị throw; signal đã gọi khác với cấu hình của arm; trang kết thúc ở `error`; mật khẩu đúng mà bị từ chối; passkey có trên máy mà không được đề xuất; server ở `username-first` trả sai việc user có passkey hay không. Cách tính metric không đổi, và mọi dòng raw đã commit trước đó đều qua được kiểm tra này.
+  - Một phiên có lỗi kỹ thuật làm cả lần chạy đó thành lỗi (thêm ngày 24/12, `harness/validity.mjs`): signal bị throw; signal đã gọi khác với cấu hình của arm; trang kết thúc ở `error`; mật khẩu đúng mà bị từ chối; passkey có trên máy mà không được đề xuất (luồng autofill); server ở `username-first` trả sai việc user có passkey hay không. Cách tính metric không đổi, và mọi dòng raw đã commit trước đó đều qua được kiểm tra này.
   - Còn dưới 5 run hợp lệ mỗi arm thì lệnh thoát với mã khác 0.
 
 ## 10. Giữ cố định
 
-Giống nhau ở cả hai arm và mọi run, và được ghi vào `env.json`:
+Giống nhau ở cả hai arm và mọi run (phần lớn được ghi vào `env.json`; rpId, mô hình bước và code nằm trong repo, ở commit mà `env.json` ghi):
 - bản build trình duyệt và Playwright;
 - options của authenticator;
 - code app, trừ cờ `SIGNAL`;
@@ -157,7 +157,7 @@ Giống nhau ở cả hai arm và mọi run, và được ghi vào `env.json`:
 - setup của từng nhóm;
 - mô hình bước;
 - timeout 5 s;
-- rpId và origin.
+- rpId. (Sửa ngày 24/12: bản trước ghi cả origin, nhưng mỗi lần chạy dùng một port mới nên origin khác nhau.)
 
 ## 11. Giới hạn biết trước
 
