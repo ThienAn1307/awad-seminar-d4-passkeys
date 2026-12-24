@@ -62,6 +62,43 @@ export function probeMetrics(rows) {
   };
 }
 
+// Remedy metrics for one run of one arm (method.md section 13), per cohort. staleOfferedPct:
+// sessions in which the user presented a passkey the server no longer accepts.
+const REMEDY_METRICS = ['firstTryPct', 'actionsPerSignin', 'staleOfferedPct'];
+
+export function remedyMetrics(rows) {
+  const phase = (own) => {
+    const { firstTryPct, actionsPerSignin } = aggregate(own);
+    return { firstTryPct, actionsPerSignin, staleOfferedPct: pct(own.filter((r) => r.passkeyResult === 'unknown_credential').length, own.length) };
+  };
+  return Object.fromEntries([...new Set(rows.map((r) => r.cohort))].map((cohort) => {
+    const own = rows.filter((r) => r.cohort === cohort);
+    const later = own.filter((r) => r.session >= HEADLINE_FROM_SESSION);
+    const users = new Set(own.map((r) => r.user));
+    const lockedOut = new Set(later.filter((r) => !r.success).map((r) => r.user));
+    return [cohort, { firstSession: phase(own.filter((r) => r.session === 1)), laterSessions: phase(later), lockoutPct: pct(lockedOut.size, users.size) }];
+  }));
+}
+
+export function summarizeRemedy(runs, { minRuns = 5 } = {}) {
+  const arms = {};
+  for (const arm of new Set(runs.map((r) => r.arm))) {
+    const mine = runs.filter((r) => r.arm === arm);
+    const perRun = mine.filter((r) => r.status === 'ok').map((r) => ({ run: r.run, cohorts: remedyMetrics(r.rows) }));
+    const over = (cohort, pick) => spread(perRun.map((m) => pick(m.cohorts[cohort])));
+    const phase = (cohort, name) => Object.fromEntries(REMEDY_METRICS.map((k) => [k, over(cohort, (c) => c[name][k])]));
+    arms[arm] = {
+      validRuns: perRun.length,
+      errorRuns: mine.length - perRun.length,
+      cohorts: Object.fromEntries(Object.keys(perRun[0]?.cohorts ?? {}).map((cohort) => [cohort, {
+        firstSession: phase(cohort, 'firstSession'), laterSessions: phase(cohort, 'laterSessions'), lockoutPct: over(cohort, (c) => c.lockoutPct),
+      }])),
+      perRun,
+    };
+  }
+  return { enoughRuns: Object.values(arms).every((a) => a.validRuns >= minRuns), minRuns, arms };
+}
+
 // runs: [{ run, arm, status: 'ok' | 'error', rows }]. Error runs keep their logs on disk
 // but stay out of the median.
 export function summarize(runs, { minRuns = 5 } = {}) {

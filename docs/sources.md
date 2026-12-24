@@ -1,8 +1,8 @@
-# Kiểm lại nguồn của REPORT mục 8
+# Kiểm lại nguồn của REPORT mục 7
 
 Người kiểm: Nguyễn Phú Dinh (23120031). Mọi dòng đọc lại ngày 2026-11-28, khoảng 21:40 (giờ VN). Lần đọc trước: 2026-11-21.
 
-Kết quả: **11 dòng OK, 1 dòng ĐỔI (S10)**. Dòng ĐỔI chỉ ảnh hưởng ngày ghi trong bảng mục 8; mục 7 chỉ nói "W3C Working Draft" nên vẫn đúng.
+Kết quả: **11 dòng OK, 1 dòng ĐỔI (S10)**. Dòng ĐỔI chỉ ảnh hưởng ngày ghi trong bảng nguồn; REPORT chỉ nói "Working Draft" nên vẫn đúng. (REPORT viết lại ngày 24/12: bảng nguồn chuyển từ mục 8 sang mục 7, S8 và S11 không còn được dẫn.)
 
 | # | Link | Đọc | Kết quả | Câu trên trang hiện nay |
 |---|---|---|---|---|
@@ -18,6 +18,19 @@ Kết quả: **11 dòng OK, 1 dòng ĐỔI (S10)**. Dòng ĐỔI chỉ ảnh hư
 | S10 | https://www.w3.org/TR/digital-credentials/ | read 2026-11-28 | **ĐỔI** | "W3C Working Draft 28 November 2026" (REPORT ghi 19/11/2026). Trạng thái vẫn là Working Draft, chỉ ngày đổi. Bản hôm nay: https://www.w3.org/TR/2026/WD-digital-credentials-20261128/ |
 | S11 | https://github.com/ChromeDevTools/devtools-protocol/blob/master/pdl/domains/WebAuthn.pdl | read 2026-11-28 | **OK** | `experimental domain WebAuthn` |
 | S12 | https://raw.githubusercontent.com/microsoft/playwright/v1.65.1/packages/playwright-core/browsers.json, https://registry.npmjs.org/@simplewebauthn/browser, https://registry.npmjs.org/@simplewebauthn/server | read 2026-11-28 | **OK** | chromium `"revision": "1255"`, `"browserVersion": "159.0.8154.6"`. `@simplewebauthn/browser` có bản 14.0.0, `@simplewebauthn/server` có bản 14.1.0 |
+
+## Nguồn thêm ngày 2026-12-24
+
+Trợ lý AI (Claude Code, phiên của Ân) tải trang gốc và đối chiếu câu trích. **Dinh chưa đọc lại các dòng này.**
+
+| # | Link | Đọc | Câu trên trang |
+|---|---|---|---|
+| S1 (thêm) | https://www.w3.org/TR/webauthn-3/#sctn-signal-methods | read 2026-12-24 | Mục 5.1.10.3: "SHOULD prefer this method over signalUnknownCredential() when the user is authenticated" |
+| S13 | https://web.dev/articles/passkey-management | read 2026-12-24 | "the removed passkey will still appear as a sign in option". "Last updated 2025-05-15 UTC" |
+| S14 | https://www.passkeycentral.org/design-guidelines/optional-patterns/remove-passkeys-from-service-provider-account-settings | read 2026-12-24 | "most participants did not anticipate having to remove their deleted passkey". "Created : 24 May 2024". Trang không nêu cỡ mẫu |
+| S15 | https://bugs.webkit.org/show_bug.cgi?id=322267 và https://bugs.webkit.org/show_bug.cgi?id=302624 | read 2026-12-24 | Cả hai status NEW. 322267: xoá passkey của account1 thì passkey của account2 cũng mất; comment 21/08/2026 ghi "signalUnknownCredential also shows this behaviour" và sửa lại là 26.0.1 cũng bị. Lỗi chỉ xảy ra khi có một credential của account1 thật sự bị xoá, và account2 có passkey cùng mật khẩu lưu qua hộp thoại hệ thống. "This affects iOS Safari and macOS Safari." 302624 (người khác gửi, 17/11/2025) chỉ nói về `signalUnknownCredential` |
+| S16 | https://www.corbado.com/blog/signal-api-ios-passkey-deletion-bug | read 2026-12-24 | "We reproduced it on iOS 26.0.1 as well as on 26.5 and 26.6.1". Corbado bán dịch vụ passkey và là bên gửi bug 322267 ("we filed our own bug"), nên không phải nguồn độc lập với bug đó. Passkey bị xoá còn khôi phục được 30 ngày trong app Passwords. Bài vẫn khuyên tiếp tục dùng Signal API |
+| S17 | https://www.w3.org/TR/webauthn-3/#sctn-username-enumeration | read 2026-12-24 | Mục 14.6.2: "make it indistinguishable whether verification failed because the signature is invalid or because no such user or credential is registered" |
 
 ## Ghi chú
 
