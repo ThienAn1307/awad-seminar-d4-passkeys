@@ -106,3 +106,9 @@ test('remedy: medians per arm, error runs left out, too few runs flagged', () =>
   assert.deepEqual(s.arms.unknown.cohorts['stale-nopw'].laterSessions.staleOfferedPct, { median: 0, min: 0, max: 100, n: 3, identical: false });
   assert.equal(summarizeRemedy(runs, { minRuns: 4 }).enoughRuns, false);
 });
+
+test('remedy: a passkey that signs in is not counted as a stale offer', () => {
+  const m = remedyMetrics([1, 2, 3].map((s) => ({ ...row('valid', 'valid01', s, 2, true), passkeyResult: 'ok' })));
+  assert.equal(m.valid.firstSession.staleOfferedPct, 0);
+  assert.equal(m.valid.laterSessions.staleOfferedPct, 0);
+});

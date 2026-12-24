@@ -13,6 +13,7 @@ import { startApp } from '../app/server.mjs';
 import { launchBrowser, browserVersions, AUTHENTICATOR } from './browser.mjs';
 import { enrollUser } from './setup.mjs';
 import { runSession, WEBAUTHN_TIMEOUT_MS } from './session.mjs';
+import { assertUsableRow } from './validity.mjs';
 import { summarize, summarizeRemedy, probeMetrics, spread } from './summarize.mjs';
 import { newResultsDir, environment, writeJson, appendJsonl } from './results.mjs';
 import { abbaOrder } from './order.mjs';
@@ -71,6 +72,7 @@ async function execute({ dir, seq, study, arm, appOptions, users, sessions = SES
           const row = { seq, study, arm, cohort: spec.cohort, user: spec.username, session, ...(await runSession({ ...u, baseUrl: app.url, flow: appOptions.signinFlow })) };
           appendJsonl(path.join(dir, 'raw'), file, row);
           rows.push(row);
+          assertUsableRow(row, { cohort: spec.cohort, credentialId: u.user.credentialId, appOptions });
         }
       } finally {
         blocked.push(...u.blocked);

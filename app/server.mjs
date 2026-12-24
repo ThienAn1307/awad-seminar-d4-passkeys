@@ -8,7 +8,8 @@ const publicDir = fileURLToPath(new URL('./public/', import.meta.url));
 const browserDir = fileURLToPath(new URL('../node_modules/@simplewebauthn/browser/dist/bundle/', import.meta.url));
 const random = (bytes = 16) => randomBytes(bytes).toString('base64url');
 
-export async function startApp({ signal = false, acceptedList = 'off', signinFlow = 'autofill', port = 0 } = {}) {
+export async function startApp({ signal = false, acceptedList = 'off', signinFlow = 'autofill', port = 0, ...unknown } = {}) {
+  if (Object.keys(unknown).length > 0) throw new Error(`Unknown option: ${Object.keys(unknown).join(', ')}`);
   if (!['off', 'correct', 'incomplete'].includes(acceptedList)) throw new Error('Invalid acceptedList');
   if (!['autofill', 'username-first'].includes(signinFlow)) throw new Error('Invalid signinFlow');
   const app = express();

@@ -73,7 +73,7 @@ export async function runSession({ page, auth, baseUrl, user, flow = 'autofill' 
   return {
     ...scored,
     autofill: lab.autofill,
-    errorName: lab.errorName ?? null,
+    errorName: final.errorName ?? null, // read last: an error in the password step counts too
     passkeyResult: lab.passkeyResult ?? null,
     passwordResult,
     signalled: final.signalled ?? [],

@@ -60,3 +60,4 @@ test('AC18 — the default flow never lists credentials', () => usingApp(async (
   for (const data of [{}, { username: 'u1' }]) assert.deepEqual((await optionsFor(call, data)).body.allowCredentials, []);
 }));
 test('an unknown signinFlow is refused at start-up', () => assert.rejects(startApp({ signinFlow: 'typo' }), /Invalid signinFlow/));
+test('a misspelled option is refused at start-up instead of running another arm', () => assert.rejects(startApp({ acceptedlist: 'correct' }), /Unknown option: acceptedlist/));

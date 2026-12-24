@@ -69,7 +69,8 @@ test('AC13 a browser without signalUnknownCredential still falls back to the pas
 for (const [acceptedList, expectedLeft] of [['incomplete', 0], ['correct', 1]]) {
   test(`AC14 probe: accepted list ${acceptedList} leaves ${expectedLeft} passkey on the laptop`, () => withApp({ signal: true, acceptedList }, async (baseUrl) => {
     const u = await enrollUser({ browser, baseUrl, username: 'probe01', password: null, passkey: 'valid', secondDevice: true });
-    await runSession({ ...u, baseUrl });
+    const s = await runSession({ ...u, baseUrl });
+    assert.deepEqual(s.signalled, ['allAcceptedCredentials']);
     assert.equal((await u.auth.credentialIds()).length, expectedLeft);
     await u.context.close();
   }));
@@ -118,7 +119,11 @@ test('username-first: a passkey this device does not have is a harness error, no
   const u = await enrollUser({ browser, baseUrl, username: 'valid01', password: PW, passkey: 'valid' });
   await u.auth.cdp.send('WebAuthn.clearCredentials', { authenticatorId: u.auth.authenticatorId });
   await assert.rejects(runSession({ ...u, baseUrl, flow: 'username-first' }), /passkey prompt failed: NotAllowedError/);
-  assert.equal(await u.page.evaluate(() => document.body.dataset.state), 'password'); // the user can still go on
+  // The user can still go on with the password.
+  assert.equal(await u.page.isVisible('#next'), false);
+  await u.page.fill('#password', PW, { timeout: 2000 });
+  await u.page.click('#submit', { timeout: 2000 });
+  await u.page.waitForFunction(() => document.body.dataset.state === 'signed-in', null, { timeout: 2000 });
   await u.context.close();
 }));
 
@@ -145,3 +150,34 @@ for (const [arm, options, offeredAgain] of [['accepted', { acceptedList: 'correc
     await u.context.close();
   }));
 }
+
+test('username-first: Enter in the username field works like the next button', () => withApp(FIRST, async (baseUrl) => {
+  const u = await enrollUser({ browser, baseUrl, username: 'stale01', password: PW, passkey: 'stale' });
+  await u.page.goto(`${baseUrl}/signin`);
+  await u.page.fill('#username', 'stale01');
+  await u.page.press('#username', 'Enter');
+  await u.page.waitForFunction(() => document.body.dataset.state === 'password', null, { timeout: 2000 });
+  assert.equal(await u.page.isVisible('#password'), true);
+  assert.equal(await u.page.textContent('#message'), '');
+  await u.context.close();
+}));
+
+test('AC18 the default flow lists no credentials even for a user who has a passkey', () => withApp({}, async (baseUrl) => {
+  const u = await enrollUser({ browser, baseUrl, username: 'valid01', password: PW, passkey: 'valid' });
+  const res = await u.page.request.post(`${baseUrl}/api/signin/options`, { data: { username: 'valid01' } });
+  assert.deepEqual((await res.json()).allowCredentials, []);
+  await u.context.close();
+}));
+
+test('accepted: the list sent after a password sign-in clears the stale passkey', () => withApp({ acceptedList: 'correct' }, async (baseUrl) => {
+  const u = await enrollUser({ browser, baseUrl, username: 'stale01', password: PW, passkey: 'stale' });
+  const s1 = await runSession({ ...u, baseUrl });
+  assert.equal(s1.passwordResult, 'ok');
+  assert.deepEqual(s1.signalled, ['allAcceptedCredentials']);
+  assert.deepEqual(s1.credentialsAfter, []);
+  const s2 = await runSession({ ...u, baseUrl });
+  assert.equal(s2.autofill, 'none');
+  assert.equal(s2.firstTry, true);
+  assert.equal(s2.actions, 3);
+  await u.context.close();
+}));
