@@ -177,6 +177,7 @@ Giống nhau ở cả hai arm và mọi run (phần lớn được ghi vào `env
   4. đăng ký lại và làm như trên với `SIGNAL=1`.
 - **Ghi lại:** quay màn hình, đếm thao tác, chụp `chrome://password-manager` trước và sau. Lưu vào `results/manual/`.
 - **Chưa biết:** GPM có lưu passkey cho `http://localhost` không. Nếu không, ghi lại đúng điều đó.
+- **Đã làm khác (ghi ngày 27/12):** Hải chạy tay và gửi ghi chú bằng chữ; GPM có lưu passkey cho `localhost`. Repo không có `results/manual/`, không có số thao tác, và lượt `SIGNAL=0` chưa có phiên thứ hai hoàn chỉnh. Vì vậy REPORT chỉ dùng lần này như một quan sát ở mục 6, không lấy số nào từ nó.
 
 ## 13. Phép đo phụ: so 4 cách xử lý passkey cũ (thêm ngày 24/12/2026)
 

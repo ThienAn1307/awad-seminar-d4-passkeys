@@ -21,7 +21,7 @@ Kết quả: **11 dòng OK, 1 dòng ĐỔI (S10)**. Dòng ĐỔI chỉ ảnh hư
 
 ## Nguồn thêm ngày 2026-12-24
 
-Trợ lý AI (Claude Code, phiên của Ân) tải trang gốc và đối chiếu câu trích. **Dinh chưa đọc lại các dòng này.**
+Trợ lý AI (Claude Code, phiên của Ân) tải trang gốc và đối chiếu câu trích. Ngày 2026-12-26 trợ lý của Dinh tải lại trang gốc và dò câu trích, rồi Dinh tự mở lại từng link và xác nhận: cả 6 dòng OK, không đổi dòng nào; hai bug ở S15 vẫn NEW.
 
 | # | Link | Đọc | Câu trên trang |
 |---|---|---|---|

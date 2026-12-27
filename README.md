@@ -51,7 +51,7 @@ Mỗi lần chạy ghi vào một thư mục mới `results/<timestamp>/`:
 | `raw/<nn>-<study>-<arm>.jsonl` | Dữ liệu thô, mỗi dòng là một phiên đăng nhập của một user |
 | `summary.json` | Mọi số trong REPORT và slides, tính lại từ các file `raw/` |
 
-Các lần chạy nhóm đã báo cáo đều nằm trong `results/` của repo. Lần chạy chính thức, nguồn của mọi số trong REPORT, là `results/2026-12-24T07-11-26-680Z/` (commit `b02fa47`). Lần chạy chính thức trước đó là `results/2026-11-28T13-05-25-330Z/` (commit `f1ab226`), chưa có phần `remedy`.
+Các lần đo nhóm đã báo cáo đều nằm trong `results/` của repo (lần chạy tay trên Chrome thật chỉ có ghi chú, xem `docs/method.md` mục 12). Lần chạy chính thức, nguồn của mọi số trong REPORT, là `results/2026-12-24T07-11-26-680Z/` (commit `b02fa47`). Lần chạy chính thức trước đó là `results/2026-11-28T13-05-25-330Z/` (commit `f1ab226`), chưa có phần `remedy`.
 
 ## Bằng chứng conditional create không tự động hoá được
 
@@ -98,6 +98,6 @@ Ví dụ chạy thử nhanh: `RUNS=1 USERS=1 npm run measure`, khoảng 30 giây
 | `app/` | App Express đăng nhập bằng mật khẩu và passkey autofill. Cờ `SIGNAL` là khác biệt duy nhất giữa hai arm chính |
 | `harness/` | Phép đo: user tổng hợp, mô hình bước, chạy ABBA, tính metric |
 | `test/` | Unit, API và e2e |
-| `results/` | Raw output của mọi lần chạy đã báo cáo |
+| `results/` | Raw output của mọi lần đo đã báo cáo |
 | `spike/` | Thử nghiệm ngày 21/11 về cách Chromium cư xử dưới automation; xem [spike/README.md](spike/README.md) |
 | `docs/` | Phương pháp, contract của app |

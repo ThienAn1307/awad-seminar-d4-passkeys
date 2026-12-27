@@ -67,8 +67,6 @@ Baseline mời passkey cũ ở mọi phiên: user chọn nó (2), bị từ ch�
 
 ## 5. Khuyến nghị
 
-<!-- NHÁP của Ân, viết lại ngày 24/12. Hải đọc lại, sửa, rồi xoá dòng này. -->
-
 **Dùng cả hai signal, mỗi cái đúng chỗ:** `signalUnknownCredential()` khi server chắc chắn không còn passkey vừa nhận; `signalAllAcceptedCredentials()` với danh sách đầy đủ sau khi đăng nhập. Gọi thêm lúc user gỡ passkey cũng hợp lý (không đo). Spec cũng chia theo việc user đã đăng nhập hay chưa [S1]. Trình duyệt không hỗ trợ thì nhắc user tự xoá trong password manager.
 
 - **Cost.** Không thêm dependency. `signalUnknownCredential`: 3 dòng ở client, và server phải trả lỗi riêng cho credential không tồn tại. `signalAllAcceptedCredentials`: một hàm ngắn ở client, và server phải trả user ID cùng danh sách ID đầy đủ. Độ phủ: Chrome desktop từ 132 [S3], Chrome Android từ 144 [S4], Safari 26 [S5]; Firefox chưa có [S6] (trang cư xử như baseline; `AC13` mô phỏng bằng cách bỏ hàm này).
@@ -80,9 +78,7 @@ Baseline mời passkey cũ ở mọi phiên: user chọn nó (2), bị từ ch�
 
 ## 6. Giới hạn
 
-<!-- NHÁP của Ân. Hải thêm kết quả lần chạy tay (H2) rồi xoá dòng này. -->
-
-- **Virtual authenticator không phải password manager.** Signal *xoá* credential khỏi virtual authenticator; Google Password Manager *ẩn* và khôi phục được [S4], Apple thì xoá [S7], còn giữ 30 ngày trong mục đã xoá [S16]. Ẩn hay xoá thì autofill đều thôi đề xuất, nên hiệu ứng có lẽ như nhau. Chạy tay trên Chrome thật: LAN_CHAY_TAY.
+- **Virtual authenticator không phải password manager.** Signal *xoá* credential khỏi virtual authenticator; Google Password Manager *ẩn* và khôi phục được [S4], Apple thì xoá [S7], còn giữ 30 ngày trong mục đã xoá [S16]. Hải chạy tay trên Chrome thật với Google Password Manager: passkey server đã xoá vẫn được mời và app từ chối; ở `SIGNAL=1`, lần mở trang sau autofill không còn nó, còn trình quản lý ghi nó không còn hoạt động và sẽ sớm bị xoá. Lần này không ghi số thao tác, chưa xác nhận bước gõ mật khẩu sau lỗi, và ở `SIGNAL=0` chưa có phiên thứ hai hoàn chỉnh (method.md mục 12).
 - **Thao tác là mô hình, không quan sát được.** Nếu user học được cách bỏ qua passkey cũ, khoảng cách hẹp lại.
 - **Một bản Chromium, user tổng hợp, mỗi máy một passkey.** Spread bằng 0 vì hệ đo xác định, không nói gì về biến thiên ngoài đời. Không đo trường hợp passkey cũ nằm lẫn với passkey tốt. Ba cách đầu của phép so đã được chạy thử trước khi ghi dự đoán (method.md mục 13).
 
@@ -90,7 +86,7 @@ Baseline mời passkey cũ ở mọi phiên: user chọn nó (2), bị từ ch�
 
 ## 7. Nguồn
 
-S1 tới S12: Dinh đọc lại ngày 2026-11-28 (S8, S11 không còn dùng). S13 tới S17 và 5.1.10.3: trợ lý AI đọc ngày 2026-12-24, <!-- NHÁP --> Dinh chưa đọc lại (`docs/sources.md`).
+S1 tới S12: Dinh đọc lại ngày 2026-11-28 (S8, S11 không còn dùng). S13 tới S17 và mục 5.1.10.3: Dinh đọc lại ngày 2026-12-26 (`docs/sources.md`).
 
 | # | Fact | Nguồn |
 |---|---|---|
