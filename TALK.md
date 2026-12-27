@@ -1,6 +1,6 @@
 # Talk: Passkey cũ trong autofill: `signalUnknownCredential()` có giúp không?
 
-**Video:** VIDEO_LINK (YouTube, unlisted; ai có link cũng xem được)
+**Video:** https://youtu.be/cJ_yl8aYpCI (YouTube, unlisted; ai có link cũng xem được)
 
 **Thời lượng:** 7 phút 48 (giới hạn 8 phút). Slides: [slides.pdf](slides.pdf).
 
