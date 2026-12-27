@@ -32,6 +32,14 @@ Trợ lý AI (Claude Code, phiên của Ân) tải trang gốc và đối chiế
 | S16 | https://www.corbado.com/blog/signal-api-ios-passkey-deletion-bug | read 2026-12-24 | "We reproduced it on iOS 26.0.1 as well as on 26.5 and 26.6.1". Corbado bán dịch vụ passkey và là bên gửi bug 322267 ("we filed our own bug"), nên không phải nguồn độc lập với bug đó. Passkey bị xoá còn khôi phục được 30 ngày trong app Passwords. Bài vẫn khuyên tiếp tục dùng Signal API |
 | S17 | https://www.w3.org/TR/webauthn-3/#sctn-username-enumeration | read 2026-12-24 | Mục 14.6.2: "make it indistinguishable whether verification failed because the signature is invalid or because no such user or credential is registered" |
 
+## Dò lại ngày 2026-12-27
+
+Trợ lý AI (Claude Code, phiên của Ân) tải lại trang gốc của mọi dòng REPORT đang dẫn (S1 tới S7, S9, S10, S12 tới S17) và dò câu trích. Đây là đối chiếu bằng máy, không thay lần đọc của Dinh ở trên.
+
+- **Khớp:** S1 tới S7, S9, S12 tới S17. Bug 2039672 (S6) và hai bug WebKit (S15) vẫn NEW.
+- **Đổi: S10.** Bản mới nhất là "W3C Working Draft 04 December 2026": https://www.w3.org/TR/2026/WD-digital-credentials-20261204/. Vẫn là Working Draft; REPORT đổi ngày và link.
+- **Bỏ khỏi REPORT:** ý "còn giữ 30 ngày" chỉ có ở blog S16. Thay bằng câu trong bug S15: "account1's passkey is deleted and shows up in the "recently deleted" section in the "Passwords" app, which is correct".
+
 ## Ghi chú
 
 - **S10.** Trang `/TR/digital-credentials/` luôn trỏ tới bản nháp mới nhất, và lịch sử W3C cho thấy bản mới ra ngày 19, 23, 25, 27 và 28/11. Vì vậy ngày sẽ còn đổi. Đề xuất: bỏ ngày trong cột Fact, hoặc dẫn thẳng link có ngày của bản đã đọc.
