@@ -1,0 +1,371 @@
+{
+  "unit": "ms per sign-in",
+  "main": {
+    "baseline": {
+      "stale": {
+        "firstSession": {
+          "median": 168.5,
+          "min": 163.5,
+          "max": 183,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 131,
+          "min": 131,
+          "max": 131,
+          "n": 5,
+          "identical": true
+        }
+      },
+      "valid": {
+        "firstSession": {
+          "median": 73,
+          "min": 69,
+          "max": 81.5,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 48,
+          "min": 48,
+          "max": 49,
+          "n": 5,
+          "identical": false
+        }
+      },
+      "nopasskey": {
+        "firstSession": {
+          "median": 182,
+          "min": 167.5,
+          "max": 187.5,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 115,
+          "min": 115,
+          "max": 115,
+          "n": 5,
+          "identical": true
+        }
+      }
+    },
+    "change": {
+      "stale": {
+        "firstSession": {
+          "median": 173.5,
+          "min": 167,
+          "max": 189.5,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 115,
+          "min": 115,
+          "max": 115.5,
+          "n": 5,
+          "identical": false
+        }
+      },
+      "valid": {
+        "firstSession": {
+          "median": 75,
+          "min": 64.5,
+          "max": 80,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 48,
+          "min": 48,
+          "max": 49,
+          "n": 5,
+          "identical": false
+        }
+      },
+      "nopasskey": {
+        "firstSession": {
+          "median": 185.5,
+          "min": 163.5,
+          "max": 187,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 115,
+          "min": 115,
+          "max": 116,
+          "n": 5,
+          "identical": false
+        }
+      }
+    }
+  },
+  "remedy": {
+    "nothing": {
+      "stale": {
+        "firstSession": {
+          "median": 160,
+          "min": 155,
+          "max": 170,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 131,
+          "min": 131,
+          "max": 132,
+          "n": 5,
+          "identical": false
+        }
+      },
+      "valid": {
+        "firstSession": {
+          "median": 69,
+          "min": 66,
+          "max": 75,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 51,
+          "min": 48.5,
+          "max": 55.5,
+          "n": 5,
+          "identical": false
+        }
+      },
+      "nopasskey": {
+        "firstSession": {
+          "median": 177,
+          "min": 173,
+          "max": 187,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 115,
+          "min": 114,
+          "max": 122.5,
+          "n": 5,
+          "identical": false
+        }
+      },
+      "stale-nopw": {
+        "firstSession": {
+          "median": 68,
+          "min": 66,
+          "max": 74,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 61.5,
+          "min": 60,
+          "max": 62.5,
+          "n": 5,
+          "identical": false
+        }
+      }
+    },
+    "unknown": {
+      "stale": {
+        "firstSession": {
+          "median": 163,
+          "min": 159,
+          "max": 164,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 115,
+          "min": 114.5,
+          "max": 130.5,
+          "n": 5,
+          "identical": false
+        }
+      },
+      "valid": {
+        "firstSession": {
+          "median": 72,
+          "min": 70,
+          "max": 78,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 55,
+          "min": 54,
+          "max": 61.5,
+          "n": 5,
+          "identical": false
+        }
+      },
+      "nopasskey": {
+        "firstSession": {
+          "median": 174,
+          "min": 171,
+          "max": 178,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 115,
+          "min": 115,
+          "max": 129,
+          "n": 5,
+          "identical": false
+        }
+      },
+      "stale-nopw": {
+        "firstSession": {
+          "median": 69,
+          "min": 67,
+          "max": 72,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 50.5,
+          "min": 49,
+          "max": 53.5,
+          "n": 5,
+          "identical": false
+        }
+      }
+    },
+    "accepted": {
+      "stale": {
+        "firstSession": {
+          "median": 170,
+          "min": 167,
+          "max": 171,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 115,
+          "min": 115,
+          "max": 123,
+          "n": 5,
+          "identical": false
+        }
+      },
+      "valid": {
+        "firstSession": {
+          "median": 67,
+          "min": 64,
+          "max": 75,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 55.5,
+          "min": 54.5,
+          "max": 56,
+          "n": 5,
+          "identical": false
+        }
+      },
+      "nopasskey": {
+        "firstSession": {
+          "median": 172,
+          "min": 168,
+          "max": 180,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 115,
+          "min": 114.5,
+          "max": 128,
+          "n": 5,
+          "identical": false
+        }
+      },
+      "stale-nopw": {
+        "firstSession": {
+          "median": 69,
+          "min": 67,
+          "max": 72,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 60.5,
+          "min": 54,
+          "max": 62.5,
+          "n": 5,
+          "identical": false
+        }
+      }
+    },
+    "username-first": {
+      "stale": {
+        "firstSession": {
+          "median": 204,
+          "min": 196,
+          "max": 209,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 181,
+          "min": 173,
+          "max": 181,
+          "n": 5,
+          "identical": false
+        }
+      },
+      "valid": {
+        "firstSession": {
+          "median": 132,
+          "min": 129,
+          "max": 144,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 114.5,
+          "min": 114,
+          "max": 115,
+          "n": 5,
+          "identical": false
+        }
+      },
+      "nopasskey": {
+        "firstSession": {
+          "median": 214,
+          "min": 209,
+          "max": 214,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 181,
+          "min": 173,
+          "max": 181.5,
+          "n": 5,
+          "identical": false
+        }
+      },
+      "stale-nopw": {
+        "firstSession": {
+          "median": 136,
+          "min": 134,
+          "max": 141,
+          "n": 5,
+          "identical": false
+        },
+        "laterSessions": {
+          "median": 114.5,
+          "min": 114,
+          "max": 115,
+          "n": 5,
+          "identical": false
+        }
+      }
+    }
+  }
+}
