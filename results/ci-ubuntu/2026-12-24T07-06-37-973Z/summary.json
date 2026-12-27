@@ -1,0 +1,3665 @@
+{
+  "main": {
+    "enoughRuns": true,
+    "minRuns": 5,
+    "arms": {
+      "baseline": {
+        "validRuns": 5,
+        "errorRuns": 0,
+        "headline": {
+          "firstTryPct": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "n": 5,
+            "identical": true
+          },
+          "actionsPerSignin": {
+            "median": 5,
+            "min": 5,
+            "max": 5,
+            "n": 5,
+            "identical": true
+          }
+        },
+        "perRun": [
+          {
+            "run": 1,
+            "headline": {
+              "firstTryPct": 0,
+              "actionsPerSignin": 5,
+              "signins": 40
+            },
+            "bySession": {
+              "stale": {
+                "1": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "valid": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "nopasskey": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              }
+            },
+            "successPctByCohort": {
+              "stale": 100,
+              "valid": 100,
+              "nopasskey": 100
+            }
+          },
+          {
+            "run": 4,
+            "headline": {
+              "firstTryPct": 0,
+              "actionsPerSignin": 5,
+              "signins": 40
+            },
+            "bySession": {
+              "stale": {
+                "1": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "valid": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "nopasskey": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              }
+            },
+            "successPctByCohort": {
+              "stale": 100,
+              "valid": 100,
+              "nopasskey": 100
+            }
+          },
+          {
+            "run": 5,
+            "headline": {
+              "firstTryPct": 0,
+              "actionsPerSignin": 5,
+              "signins": 40
+            },
+            "bySession": {
+              "stale": {
+                "1": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "valid": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "nopasskey": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              }
+            },
+            "successPctByCohort": {
+              "stale": 100,
+              "valid": 100,
+              "nopasskey": 100
+            }
+          },
+          {
+            "run": 8,
+            "headline": {
+              "firstTryPct": 0,
+              "actionsPerSignin": 5,
+              "signins": 40
+            },
+            "bySession": {
+              "stale": {
+                "1": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "valid": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "nopasskey": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              }
+            },
+            "successPctByCohort": {
+              "stale": 100,
+              "valid": 100,
+              "nopasskey": 100
+            }
+          },
+          {
+            "run": 9,
+            "headline": {
+              "firstTryPct": 0,
+              "actionsPerSignin": 5,
+              "signins": 40
+            },
+            "bySession": {
+              "stale": {
+                "1": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "valid": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "nopasskey": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              }
+            },
+            "successPctByCohort": {
+              "stale": 100,
+              "valid": 100,
+              "nopasskey": 100
+            }
+          }
+        ]
+      },
+      "change": {
+        "validRuns": 5,
+        "errorRuns": 0,
+        "headline": {
+          "firstTryPct": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "n": 5,
+            "identical": true
+          },
+          "actionsPerSignin": {
+            "median": 3,
+            "min": 3,
+            "max": 3,
+            "n": 5,
+            "identical": true
+          }
+        },
+        "perRun": [
+          {
+            "run": 2,
+            "headline": {
+              "firstTryPct": 100,
+              "actionsPerSignin": 3,
+              "signins": 40
+            },
+            "bySession": {
+              "stale": {
+                "1": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "valid": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "nopasskey": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              }
+            },
+            "successPctByCohort": {
+              "stale": 100,
+              "valid": 100,
+              "nopasskey": 100
+            }
+          },
+          {
+            "run": 3,
+            "headline": {
+              "firstTryPct": 100,
+              "actionsPerSignin": 3,
+              "signins": 40
+            },
+            "bySession": {
+              "stale": {
+                "1": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "valid": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "nopasskey": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              }
+            },
+            "successPctByCohort": {
+              "stale": 100,
+              "valid": 100,
+              "nopasskey": 100
+            }
+          },
+          {
+            "run": 6,
+            "headline": {
+              "firstTryPct": 100,
+              "actionsPerSignin": 3,
+              "signins": 40
+            },
+            "bySession": {
+              "stale": {
+                "1": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "valid": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "nopasskey": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              }
+            },
+            "successPctByCohort": {
+              "stale": 100,
+              "valid": 100,
+              "nopasskey": 100
+            }
+          },
+          {
+            "run": 7,
+            "headline": {
+              "firstTryPct": 100,
+              "actionsPerSignin": 3,
+              "signins": 40
+            },
+            "bySession": {
+              "stale": {
+                "1": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "valid": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "nopasskey": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              }
+            },
+            "successPctByCohort": {
+              "stale": 100,
+              "valid": 100,
+              "nopasskey": 100
+            }
+          },
+          {
+            "run": 10,
+            "headline": {
+              "firstTryPct": 100,
+              "actionsPerSignin": 3,
+              "signins": 40
+            },
+            "bySession": {
+              "stale": {
+                "1": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 23,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "valid": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "keystrokesPerSignin": 0,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              },
+              "nopasskey": {
+                "1": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "2": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "3": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "4": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                },
+                "5": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "keystrokesPerSignin": 24,
+                  "successPct": 100,
+                  "signins": 10
+                }
+              }
+            },
+            "successPctByCohort": {
+              "stale": 100,
+              "valid": 100,
+              "nopasskey": 100
+            }
+          }
+        ]
+      }
+    }
+  },
+  "probe": {
+    "correct, with password": {
+      "validRuns": 5,
+      "passkeyDeletedPct": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5,
+        "identical": true
+      },
+      "lockoutPct": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5,
+        "identical": true
+      },
+      "firstTryPct": {
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "n": 5,
+        "identical": true
+      },
+      "actionsPerSignin": {
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "n": 5,
+        "identical": true
+      },
+      "perRun": [
+        {
+          "run": 11,
+          "passkeyDeletedPct": 0,
+          "lockoutPct": 0,
+          "firstTryPct": 100,
+          "actionsPerSignin": 2,
+          "users": 10
+        },
+        {
+          "run": 18,
+          "passkeyDeletedPct": 0,
+          "lockoutPct": 0,
+          "firstTryPct": 100,
+          "actionsPerSignin": 2,
+          "users": 10
+        },
+        {
+          "run": 21,
+          "passkeyDeletedPct": 0,
+          "lockoutPct": 0,
+          "firstTryPct": 100,
+          "actionsPerSignin": 2,
+          "users": 10
+        },
+        {
+          "run": 24,
+          "passkeyDeletedPct": 0,
+          "lockoutPct": 0,
+          "firstTryPct": 100,
+          "actionsPerSignin": 2,
+          "users": 10
+        },
+        {
+          "run": 27,
+          "passkeyDeletedPct": 0,
+          "lockoutPct": 0,
+          "firstTryPct": 100,
+          "actionsPerSignin": 2,
+          "users": 10
+        }
+      ]
+    },
+    "correct, passkey only": {
+      "validRuns": 5,
+      "passkeyDeletedPct": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5,
+        "identical": true
+      },
+      "lockoutPct": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5,
+        "identical": true
+      },
+      "firstTryPct": {
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "n": 5,
+        "identical": true
+      },
+      "actionsPerSignin": {
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "n": 5,
+        "identical": true
+      },
+      "perRun": [
+        {
+          "run": 12,
+          "passkeyDeletedPct": 0,
+          "lockoutPct": 0,
+          "firstTryPct": 100,
+          "actionsPerSignin": 2,
+          "users": 10
+        },
+        {
+          "run": 15,
+          "passkeyDeletedPct": 0,
+          "lockoutPct": 0,
+          "firstTryPct": 100,
+          "actionsPerSignin": 2,
+          "users": 10
+        },
+        {
+          "run": 22,
+          "passkeyDeletedPct": 0,
+          "lockoutPct": 0,
+          "firstTryPct": 100,
+          "actionsPerSignin": 2,
+          "users": 10
+        },
+        {
+          "run": 25,
+          "passkeyDeletedPct": 0,
+          "lockoutPct": 0,
+          "firstTryPct": 100,
+          "actionsPerSignin": 2,
+          "users": 10
+        },
+        {
+          "run": 28,
+          "passkeyDeletedPct": 0,
+          "lockoutPct": 0,
+          "firstTryPct": 100,
+          "actionsPerSignin": 2,
+          "users": 10
+        }
+      ]
+    },
+    "incomplete, with password": {
+      "validRuns": 5,
+      "passkeyDeletedPct": {
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "n": 5,
+        "identical": true
+      },
+      "lockoutPct": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5,
+        "identical": true
+      },
+      "firstTryPct": {
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "n": 5,
+        "identical": true
+      },
+      "actionsPerSignin": {
+        "median": 3,
+        "min": 3,
+        "max": 3,
+        "n": 5,
+        "identical": true
+      },
+      "perRun": [
+        {
+          "run": 13,
+          "passkeyDeletedPct": 100,
+          "lockoutPct": 0,
+          "firstTryPct": 100,
+          "actionsPerSignin": 3,
+          "users": 10
+        },
+        {
+          "run": 16,
+          "passkeyDeletedPct": 100,
+          "lockoutPct": 0,
+          "firstTryPct": 100,
+          "actionsPerSignin": 3,
+          "users": 10
+        },
+        {
+          "run": 19,
+          "passkeyDeletedPct": 100,
+          "lockoutPct": 0,
+          "firstTryPct": 100,
+          "actionsPerSignin": 3,
+          "users": 10
+        },
+        {
+          "run": 26,
+          "passkeyDeletedPct": 100,
+          "lockoutPct": 0,
+          "firstTryPct": 100,
+          "actionsPerSignin": 3,
+          "users": 10
+        },
+        {
+          "run": 29,
+          "passkeyDeletedPct": 100,
+          "lockoutPct": 0,
+          "firstTryPct": 100,
+          "actionsPerSignin": 3,
+          "users": 10
+        }
+      ]
+    },
+    "incomplete, passkey only": {
+      "validRuns": 5,
+      "passkeyDeletedPct": {
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "n": 5,
+        "identical": true
+      },
+      "lockoutPct": {
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "n": 5,
+        "identical": true
+      },
+      "firstTryPct": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5,
+        "identical": true
+      },
+      "actionsPerSignin": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5,
+        "identical": true
+      },
+      "perRun": [
+        {
+          "run": 14,
+          "passkeyDeletedPct": 100,
+          "lockoutPct": 100,
+          "firstTryPct": 0,
+          "actionsPerSignin": 0,
+          "users": 10
+        },
+        {
+          "run": 17,
+          "passkeyDeletedPct": 100,
+          "lockoutPct": 100,
+          "firstTryPct": 0,
+          "actionsPerSignin": 0,
+          "users": 10
+        },
+        {
+          "run": 20,
+          "passkeyDeletedPct": 100,
+          "lockoutPct": 100,
+          "firstTryPct": 0,
+          "actionsPerSignin": 0,
+          "users": 10
+        },
+        {
+          "run": 23,
+          "passkeyDeletedPct": 100,
+          "lockoutPct": 100,
+          "firstTryPct": 0,
+          "actionsPerSignin": 0,
+          "users": 10
+        },
+        {
+          "run": 30,
+          "passkeyDeletedPct": 100,
+          "lockoutPct": 100,
+          "firstTryPct": 0,
+          "actionsPerSignin": 0,
+          "users": 10
+        }
+      ]
+    }
+  },
+  "remedy": {
+    "enoughRuns": true,
+    "minRuns": 5,
+    "arms": {
+      "nothing": {
+        "validRuns": 5,
+        "errorRuns": 0,
+        "cohorts": {
+          "stale": {
+            "firstSession": {
+              "firstTryPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 5,
+                "min": 5,
+                "max": 5,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "laterSessions": {
+              "firstTryPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 5,
+                "min": 5,
+                "max": 5,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "lockoutPct": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "n": 5,
+              "identical": true
+            }
+          },
+          "valid": {
+            "firstSession": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 2,
+                "min": 2,
+                "max": 2,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "laterSessions": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 2,
+                "min": 2,
+                "max": 2,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "lockoutPct": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "n": 5,
+              "identical": true
+            }
+          },
+          "nopasskey": {
+            "firstSession": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 3,
+                "min": 3,
+                "max": 3,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "laterSessions": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 3,
+                "min": 3,
+                "max": 3,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "lockoutPct": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "n": 5,
+              "identical": true
+            }
+          },
+          "stale-nopw": {
+            "firstSession": {
+              "firstTryPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 2,
+                "min": 2,
+                "max": 2,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "laterSessions": {
+              "firstTryPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 2,
+                "min": 2,
+                "max": 2,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "lockoutPct": {
+              "median": 100,
+              "min": 100,
+              "max": 100,
+              "n": 5,
+              "identical": true
+            }
+          }
+        },
+        "perRun": [
+          {
+            "run": 31,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "lockoutPct": 100
+              }
+            }
+          },
+          {
+            "run": 38,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "lockoutPct": 100
+              }
+            }
+          },
+          {
+            "run": 41,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "lockoutPct": 100
+              }
+            }
+          },
+          {
+            "run": 44,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "lockoutPct": 100
+              }
+            }
+          },
+          {
+            "run": 47,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "lockoutPct": 100
+              }
+            }
+          }
+        ]
+      },
+      "unknown": {
+        "validRuns": 5,
+        "errorRuns": 0,
+        "cohorts": {
+          "stale": {
+            "firstSession": {
+              "firstTryPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 5,
+                "min": 5,
+                "max": 5,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "laterSessions": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 3,
+                "min": 3,
+                "max": 3,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "lockoutPct": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "n": 5,
+              "identical": true
+            }
+          },
+          "valid": {
+            "firstSession": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 2,
+                "min": 2,
+                "max": 2,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "laterSessions": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 2,
+                "min": 2,
+                "max": 2,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "lockoutPct": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "n": 5,
+              "identical": true
+            }
+          },
+          "nopasskey": {
+            "firstSession": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 3,
+                "min": 3,
+                "max": 3,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "laterSessions": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 3,
+                "min": 3,
+                "max": 3,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "lockoutPct": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "n": 5,
+              "identical": true
+            }
+          },
+          "stale-nopw": {
+            "firstSession": {
+              "firstTryPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 2,
+                "min": 2,
+                "max": 2,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "laterSessions": {
+              "firstTryPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "lockoutPct": {
+              "median": 100,
+              "min": 100,
+              "max": 100,
+              "n": 5,
+              "identical": true
+            }
+          }
+        },
+        "perRun": [
+          {
+            "run": 32,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 0,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 100
+              }
+            }
+          },
+          {
+            "run": 35,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 0,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 100
+              }
+            }
+          },
+          {
+            "run": 42,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 0,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 100
+              }
+            }
+          },
+          {
+            "run": 45,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 0,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 100
+              }
+            }
+          },
+          {
+            "run": 48,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 0,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 100
+              }
+            }
+          }
+        ]
+      },
+      "accepted": {
+        "validRuns": 5,
+        "errorRuns": 0,
+        "cohorts": {
+          "stale": {
+            "firstSession": {
+              "firstTryPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 5,
+                "min": 5,
+                "max": 5,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "laterSessions": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 3,
+                "min": 3,
+                "max": 3,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "lockoutPct": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "n": 5,
+              "identical": true
+            }
+          },
+          "valid": {
+            "firstSession": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 2,
+                "min": 2,
+                "max": 2,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "laterSessions": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 2,
+                "min": 2,
+                "max": 2,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "lockoutPct": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "n": 5,
+              "identical": true
+            }
+          },
+          "nopasskey": {
+            "firstSession": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 3,
+                "min": 3,
+                "max": 3,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "laterSessions": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 3,
+                "min": 3,
+                "max": 3,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "lockoutPct": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "n": 5,
+              "identical": true
+            }
+          },
+          "stale-nopw": {
+            "firstSession": {
+              "firstTryPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 2,
+                "min": 2,
+                "max": 2,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "laterSessions": {
+              "firstTryPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 2,
+                "min": 2,
+                "max": 2,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "lockoutPct": {
+              "median": 100,
+              "min": 100,
+              "max": 100,
+              "n": 5,
+              "identical": true
+            }
+          }
+        },
+        "perRun": [
+          {
+            "run": 33,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "lockoutPct": 100
+              }
+            }
+          },
+          {
+            "run": 36,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "lockoutPct": 100
+              }
+            }
+          },
+          {
+            "run": 39,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "lockoutPct": 100
+              }
+            }
+          },
+          {
+            "run": 46,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "lockoutPct": 100
+              }
+            }
+          },
+          {
+            "run": 49,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 5,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 100
+                },
+                "lockoutPct": 100
+              }
+            }
+          }
+        ]
+      },
+      "username-first": {
+        "validRuns": 5,
+        "errorRuns": 0,
+        "cohorts": {
+          "stale": {
+            "firstSession": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 4,
+                "min": 4,
+                "max": 4,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "laterSessions": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 4,
+                "min": 4,
+                "max": 4,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "lockoutPct": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "n": 5,
+              "identical": true
+            }
+          },
+          "valid": {
+            "firstSession": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 3,
+                "min": 3,
+                "max": 3,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "laterSessions": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 3,
+                "min": 3,
+                "max": 3,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "lockoutPct": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "n": 5,
+              "identical": true
+            }
+          },
+          "nopasskey": {
+            "firstSession": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 4,
+                "min": 4,
+                "max": 4,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "laterSessions": {
+              "firstTryPct": {
+                "median": 100,
+                "min": 100,
+                "max": 100,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 4,
+                "min": 4,
+                "max": 4,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "lockoutPct": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "n": 5,
+              "identical": true
+            }
+          },
+          "stale-nopw": {
+            "firstSession": {
+              "firstTryPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 2,
+                "min": 2,
+                "max": 2,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "laterSessions": {
+              "firstTryPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              },
+              "actionsPerSignin": {
+                "median": 2,
+                "min": 2,
+                "max": 2,
+                "n": 5,
+                "identical": true
+              },
+              "staleOfferedPct": {
+                "median": 0,
+                "min": 0,
+                "max": 0,
+                "n": 5,
+                "identical": true
+              }
+            },
+            "lockoutPct": {
+              "median": 100,
+              "min": 100,
+              "max": 100,
+              "n": 5,
+              "identical": true
+            }
+          }
+        },
+        "perRun": [
+          {
+            "run": 34,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 100
+              }
+            }
+          },
+          {
+            "run": 37,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 100
+              }
+            }
+          },
+          {
+            "run": 40,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 100
+              }
+            }
+          },
+          {
+            "run": 43,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 100
+              }
+            }
+          },
+          {
+            "run": 50,
+            "cohorts": {
+              "stale": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "valid": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 3,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "nopasskey": {
+                "firstSession": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 100,
+                  "actionsPerSignin": 4,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 0
+              },
+              "stale-nopw": {
+                "firstSession": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "laterSessions": {
+                  "firstTryPct": 0,
+                  "actionsPerSignin": 2,
+                  "staleOfferedPct": 0
+                },
+                "lockoutPct": 100
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "enoughRuns": true
+}
