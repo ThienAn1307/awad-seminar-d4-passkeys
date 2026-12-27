@@ -95,6 +95,8 @@ Mỗi metric tính theo từng arm, từng nhóm, từng phiên k = 1..5.
 
 **Headline:** nhóm `stale`, gộp các phiên 2 tới 5, tức 40 lần đăng nhập mỗi run. Headline gồm hai số: % thành công ở lần thử đầu và số thao tác/lần đăng nhập. Phiên 1 giống nhau ở hai arm vì signal chỉ được gọi sau lần thất bại đầu tiên. Nếu gộp cả phiên 1, con số sẽ phụ thuộc vào số phiên K: với K = 5 ra (K−1)/K = 80%, một con số do thiết kế đo tạo ra chứ không do signal. Bảng đủ 5 phiên vẫn được báo cáo.
 
+**Thời gian (thêm ngày 27/12, sau khi đã có số).** Harness ghi `ms` cho mỗi phiên từ đầu: từ lúc mở `/signin` tới khi trang ở trạng thái cuối, gồm cả lời gọi signal vì trang chờ nó xong. Cách gộp thì tới 27/12 mới chốt: mỗi run lấy median các phiên, rồi báo median, min, max qua 5 run, tách phiên 1 với các phiên sau. `npm run timing` tính từ raw log có sẵn và ghi `timing.json`; không chạy lại phép đo. Đây là thời gian máy trên localhost với thao tác gõ tức thì, không phải thời gian của người dùng, nên REPORT chỉ dùng nó ở phần cost.
+
 **Ràng buộc** (phải đúng thì mới khuyến nghị dùng change):
 - tỉ lệ đăng nhập thành công chung giữ 100% ở cả ba nhóm;
 - nhóm `valid` ở arm change không thấp hơn baseline ở metric nào.
@@ -161,7 +163,7 @@ Giống nhau ở cả hai arm và mọi run (phần lớn được ghi vào `env
 
 ## 11. Giới hạn biết trước
 
-- **Virtual authenticator không phải Google Password Manager.** Spike cho thấy signal *xoá* credential khỏi virtual authenticator. GPM thật có thể chỉ *ẩn* credential. Lần chạy tay ở section 12 kiểm điều này, nhưng nằm ngoài headline.
+- **Virtual authenticator không phải Google Password Manager.** Spike cho thấy signal *xoá* credential khỏi virtual authenticator. GPM thật có thể chỉ *ẩn* credential. Lần chạy tay ở section 12 kiểm điều này, nhưng nằm ngoài headline. (Ghi ngày 27/12: lần đó không có raw output nên không dùng làm bằng chứng; xem section 12.)
 - **Thao tác được tính theo mô hình, không quan sát được.** Các giả định A1 tới A5 quyết định con số tuyệt đối. Hiệu ứng của signal thì chỉ phụ thuộc vào việc autofill còn đề xuất passkey cũ hay không.
 - **Chỉ Chromium.** Firefox chưa hỗ trợ Signal API. Safari 26 có hỗ trợ nhưng không đo.
 - **User tổng hợp, hệ xác định.** Spread 0 không nói gì về biến thiên ngoài đời thực.
@@ -177,7 +179,7 @@ Giống nhau ở cả hai arm và mọi run (phần lớn được ghi vào `env
   4. đăng ký lại và làm như trên với `SIGNAL=1`.
 - **Ghi lại:** quay màn hình, đếm thao tác, chụp `chrome://password-manager` trước và sau. Lưu vào `results/manual/`.
 - **Chưa biết:** GPM có lưu passkey cho `http://localhost` không. Nếu không, ghi lại đúng điều đó.
-- **Đã làm khác (ghi ngày 27/12):** Hải chạy tay và gửi ghi chú bằng chữ; GPM có lưu passkey cho `localhost`. Repo không có `results/manual/`, không có số thao tác, và lượt `SIGNAL=0` chưa có phiên thứ hai hoàn chỉnh. Vì vậy REPORT chỉ dùng lần này như một quan sát ở mục 6, không lấy số nào từ nó.
+- **Đã làm khác (ghi ngày 27/12):** Hải chạy tay và gửi ghi chú bằng chữ; GPM có lưu passkey cho `localhost`. Repo không có `results/manual/`, không có số thao tác, và lượt `SIGNAL=0` chưa có phiên thứ hai hoàn chỉnh. Không có raw output thì không kiểm lại được, nên REPORT và slides không dùng lần này làm bằng chứng.
 
 ## 13. Phép đo phụ: so 4 cách xử lý passkey cũ (thêm ngày 24/12/2026)
 

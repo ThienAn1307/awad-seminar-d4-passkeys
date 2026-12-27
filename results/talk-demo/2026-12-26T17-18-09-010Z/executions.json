@@ -1,0 +1,20 @@
+[
+  {
+    "seq": 1,
+    "study": "main",
+    "arm": "baseline",
+    "status": "ok",
+    "error": null,
+    "file": "01-main-baseline.jsonl",
+    "sessions": 15
+  },
+  {
+    "seq": 2,
+    "study": "main",
+    "arm": "change",
+    "status": "ok",
+    "error": null,
+    "file": "02-main-change.jsonl",
+    "sessions": 15
+  }
+]

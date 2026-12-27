@@ -11,6 +11,7 @@
     "lint": "node scripts/lint.mjs",
     "start": "node app/start.mjs",
     "measure": "node harness/measure.mjs",
+    "timing": "node harness/timing.mjs",
     "check:conditional-create": "node harness/check-conditional-create.mjs"
   },
   "dependencies": {

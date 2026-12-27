@@ -49,9 +49,10 @@ Mỗi lần chạy ghi vào một thư mục mới `results/<timestamp>/`:
 | `env.json` | Node, Playwright, bản trình duyệt, OS, CPU, commit, working tree có sạch không, thứ tự chạy, options của authenticator: những gì giữ cố định |
 | `executions.json` | Trạng thái từng lần chạy (`ok` hay `error`, kèm lý do) |
 | `raw/<nn>-<study>-<arm>.jsonl` | Dữ liệu thô, mỗi dòng là một phiên đăng nhập của một user |
-| `summary.json` | Mọi số trong REPORT và slides, tính lại từ các file `raw/` |
+| `summary.json` | Mọi số trong REPORT và slides, trừ thời gian; tính lại từ các file `raw/` |
+| `timing.json` | Thời gian mỗi lần đăng nhập (ms), tính từ `raw/` bằng `npm run timing -- results/<timestamp>` |
 
-Các lần đo nhóm đã báo cáo đều nằm trong `results/` của repo (lần chạy tay trên Chrome thật chỉ có ghi chú, xem `docs/method.md` mục 12). Lần chạy chính thức, nguồn của mọi số trong REPORT, là `results/2026-12-24T07-11-26-680Z/` (commit `b02fa47`). Lần chạy chính thức trước đó là `results/2026-11-28T13-05-25-330Z/` (commit `f1ab226`), chưa có phần `remedy`.
+Mọi lần đo nhóm đã báo cáo đều nằm trong `results/` của repo, kể cả lần chạy thu nhỏ chiếu trong video (`results/talk-demo/`). Lần chạy chính thức, nguồn của mọi số trong REPORT, là `results/2026-12-24T07-11-26-680Z/` (commit `b02fa47`). Lần chạy chính thức trước đó là `results/2026-11-28T13-05-25-330Z/` (commit `f1ab226`), chưa có phần `remedy`.
 
 ## Bằng chứng conditional create không tự động hoá được
 
